@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patentes de Conservación y Regalías Mineras - Consultoría Senior</title>
+    <!-- Tailwind CSS para diseño moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter y Montserrat para jerarquía tipográfica corporativa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconografía minero-tributaria premium -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        title: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        mining: {
+                            dark: '#0f172a',    /* Azul grafito pizarra */
+                            navy: '#1e293b',    /* Azul corporativo */
+                            gold: '#b45309',    /* Cobre/oro pulido */
+                            goldLight: '#f59e0b', /* Destellos dorados */
+                            sand: '#fef3c7',    /* Fondo sutil */
+                            light: '#f8fafc',   /* Fondo de diapositiva */
+                            accent: '#3b82f6'   /* Azul tecnológico */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Desplazamientos fluidos y personalizaciones estéticas */
+        .slide-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px;
+        }
+        /* Aspect Ratio fijo 16:9 con contención fluida */
+        .slide-aspect-ratio {
+            aspect-ratio: 16 / 9;
+            max-height: 70vh;
+        }
+    </style>
+</head>
+<body class="bg-mining-dark text-slate-100 font-sans min-height-screen overflow-x-hidden flex flex-col justify-between">
+
+
+<!-- HEADER CORPORATIVO -->
+<header class="bg-slate-900 border-b border-slate-800 py-3 px-6 flex justify-between items-center z-10 shrink-0">
+    <div class="flex items-center gap-3">
+        <div class="bg-gradient-to-tr from-mining-gold to-mining-goldLight p-2 rounded-lg text-white">
+            <i class="fa-solid fa-mountain-city text-xl"></i>
+        </div>
+        <div>
+            <h1 class="text-sm font-bold tracking-wider text-slate-200 uppercase font-title">Análisis de Tributación Extractiva</h1>
+            <p class="text-xs text-slate-400">Consultoría de Economía Minera y Fiscalidad Local</p>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <span class="hidden md:inline-flex items-center gap-2 px-3 py-1 bg-slate-800 text-xs text-amber-500 rounded-full border border-amber-500/20">
+            <span class="w-2 h-2 bg-amber-500 rounded-full animate-ping"></span>
+            Escenario Fiscal 2026 (SBU $475.00)
+        </span>
+        <button onclick="toggleSpeakerNotes()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs py-1.5 px-3 rounded border border-slate-700 transition flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-user text-amber-500"></i>
+            <span class="hidden sm:inline">Notas del Expositor</span>
+        </button>
+    </div>
+</header>
+
+<!-- CONTENEDOR PRINCIPAL: PANEL DE CONTROL DE LA PRESENTACIÓN -->
+<main class="flex-grow flex flex-col lg:flex-row overflow-hidden relative">
+
+    <!-- BARRA LATERAL: LISTA DE DIAPOSITIVAS (NAVEGACIÓN RÁPIDA) -->
+    <aside class="w-full lg:w-80 bg-slate-900/90 border-r border-slate-800 flex flex-col shrink-0">
+        <div class="p-4 border-b border-slate-800 bg-slate-900">
+            <h2 class="text-xs font-bold tracking-wider text-slate-400 uppercase">Estructura Curricular</h2>
+            <p class="text-[10px] text-slate-500">Avance académico de la presentación</p>
+        </div>
+        <div class="flex-grow overflow-y-auto scrollbar-thin max-h-[160px] lg:max-h-none p-2 space-y-1" id="slide-index-list">
+            <!-- Cargado por JS de forma dinámica -->
+        </div>
+        <div class="p-3 bg-slate-950/80 border-t border-slate-800 hidden lg:block text-center">
+            <p class="text-[11px] text-slate-500">Use <kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-300 rounded font-mono text-[10px]">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-300 rounded font-mono text-[10px]">→</kbd> para navegar rápidamente.</p>
+        </div>
+    </aside>
+
+    <!-- ÁREA CENTRAL: VISOR DE DIAPOSITIVAS Y PANEL DE PRESENTACIÓN -->
+    <section class="flex-grow p-4 lg:p-8 flex flex-col items-center justify-center bg-slate-950/50 overflow-y-auto">
+        <div class="w-full max-w-5xl">
+            
+            <!-- CONTENEDOR INTERNO DE DIAPOSITIVA (Forzado a Aspect Ratio Fluido con Limpieza de Contenido) -->
+            <div class="w-full bg-mining-light text-slate-900 rounded-2xl shadow-2xl shadow-black/60 relative overflow-hidden flex flex-col justify-between slide-aspect-ratio p-6 md:p-12 border border-slate-200" id="slide-viewport">
+                
+                <!-- CAPA DE FONDO PREMIUM -->
+                <div class="absolute inset-0 bg-gradient-to-br from-amber-50/20 via-transparent to-slate-50 pointer-events-none z-0"></div>
+                <div class="absolute bottom-0 right-0 w-1/3 h-1 bg-gradient-to-r from-mining-accent to-mining-gold z-10"></div>
+                
+                <!-- Cabecera de la diapositiva activa -->
+                <div class="flex justify-between items-start z-10 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-bold tracking-widest text-mining-gold uppercase font-title bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20" id="slide-badge">MÓDULO</span>
+                    </div>
+                    <div class="text-right text-[10px] text-slate-400 font-mono tracking-widest uppercase">
+                        GAD DM QUITO · MARCO REGULATORIO
+                    </div>
+                </div>
+
+                <!-- CONTENIDO CENTRAL DE DIAPOSITIVA (Dinámico) -->
+                <div class="flex-grow flex flex-col justify-center z-10 my-4 overflow-y-auto scrollbar-thin" id="slide-content">
+                    <!-- El contenido de la diapositiva activa se renderiza aquí -->
+                </div>
+
+                <!-- Footer de la Diapositiva -->
+                <div class="flex justify-between items-center text-[10px] text-slate-500 border-t border-slate-200/50 pt-3 z-10 shrink-0">
+                    <div>
+                        <span class="font-bold text-slate-700">Tributación Minera</span> | Sector Extractivo Nacional
+                    </div>
+                    <div class="font-mono text-slate-600" id="slide-page-number">
+                        01 / 15
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CONTROLES DE REPRODUCCIÓN -->
+            <div class="mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-3">
+                    <button onclick="prevSlide()" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white rounded-lg transition border border-slate-700 flex items-center justify-center" title="Anterior">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white rounded-lg transition border border-slate-700 flex items-center justify-center" title="Siguiente">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
+                    <span class="text-xs text-slate-400 font-mono ml-2">Diapositiva <strong class="text-slate-200" id="control-slide-num">1</strong> de 15</span>
+                </div>
+
+                <!-- Indicadores de barra de progreso lineal -->
+                <div class="flex-grow max-w-md mx-4 hidden md:block">
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-mining-accent to-mining-gold h-full transition-all duration-300" id="progress-bar-fill" style="width: 6.66%;"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="enterFullScreen()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 rounded border border-slate-700 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-expand text-slate-400"></i> Pantalla Completa
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN LATERAL DE NOTAS DEL CONSULTOR -->
+    <aside id="speaker-notes-panel" class="w-full lg:w-96 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col shrink-0 hidden">
+        <div class="p-4 bg-slate-950 border-b border-slate-800 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-comment-dots text-amber-500"></i>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Apoyo de Exposición Oral</h3>
+            </div>
+            <button onclick="toggleSpeakerNotes()" class="text-slate-400 hover:text-white text-xs p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="p-5 flex-grow overflow-y-auto text-slate-300 text-xs leading-relaxed space-y-4" id="speaker-notes-content">
+            <!-- Contenido dinámico según diapositiva activa -->
+        </div>
+        <div class="p-4 bg-slate-950 border-t border-slate-800">
+            <div class="p-2.5 bg-slate-900 rounded border border-slate-800 text-[11px] text-slate-400">
+                <i class="fa-solid fa-circle-info text-blue-400 mr-1.5"></i>
+                <strong>Consejo de cátedra:</strong> Use las notas para justificar económicamente cada base imponible del GAD DMQ.
+            </div>
+        </div>
+    </aside>
+
+</main>
+
+<!-- FOOTER DE CRÉDITOS Y HERRAMIENTAS -->
+<footer class="bg-slate-950 border-t border-slate-900 py-3 px-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center shrink-0">
+    <p>© 2026 GAD del Distrito Metropolitano de Quito · Unidad de Fiscalización de Regalías y Patentes.</p>
+    <p class="mt-1 sm:mt-0 text-slate-600">Material docente con fines universitarios y de capacitación técnica avanzada.</p>
+</footer>
+
+<script>
+    // BASE DE DATOS DE CONTENIDO: Diapositivas diseñadas con jerarquía ejecutiva y simuladores integrados.
+    const slidesData = [
+        {
+            title: "Patentes de Conservación y Regalías Mineras",
+            badge: "PRESENTACIÓN DE NEGOCIOS",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Bienvenida y Apertura:</p>
+                <p>Estimados profesionales y estudiantes, daremos inicio al análisis técnico de las obligaciones económicas de la minería en Ecuador, concentrándonos en las reglas impuestas a nivel nacional y la aplicación práctica que exige el Municipio del Distrito Metropolitano de Quito (DMQ).</p>
+                <p class="mt-2"><strong>Mensaje clave:</strong> Las patentes garantizan la tenencia de la tierra de forma jurídica y preventiva, mientras que las regalías gravan la explotación económica neta del recurso soberano.</p>
+            `,
+            render: () => `
+                <div class="text-center py-8 px-4 flex flex-col justify-center items-center h-full">
+                    <span class="px-4 py-1.5 bg-amber-500/10 border border-amber-500/30 text-mining-gold text-xs font-bold tracking-widest uppercase rounded-full mb-4">Masterclass de Tributación Especial</span>
+                    <h1 class="text-3xl md:text-5xl font-title font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Patentes de Conservación <br>& <span class="text-transparent bg-clip-text bg-gradient-to-r from-mining-gold to-amber-600">Regalías Mineras</span>
+                    </h1>
+                    <p class="text-md md:text-lg text-slate-600 max-w-2xl mt-4 leading-relaxed font-sans font-light">
+                        Aplicación práctica y operativa de los Formularios No. 001 y No. 002 del GAD del Distrito Metropolitano de Quito.
+                    </p>
+                    <div class="w-24 h-1 bg-mining-gold my-6 rounded"></div>
+                    <div class="flex gap-4 text-xs text-slate-500 font-mono mt-2">
+                        <span><i class="fa-solid fa-gavel mr-1 text-slate-400"></i> Ley de Minería</span>
+                        <span>•</span>
+                        <span><i class="fa-solid fa-map-location-dot mr-1 text-slate-400"></i> Ordenanzas GAD DMQ</span>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "¿Qué son las Regalías Mineras?",
+            badge: "ANÁLISIS CONCEPTUAL",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Marco Doctrinario:</p>
+                <p>Las regalías mineras son, por definición jurídica, una compensación económica de carácter obligatorio y soberano. La base constitucional ecuatoriana establece que los yacimientos del subsuelo pertenecen al Estado.</p>
+                <p class="mt-2">Es fundamental notar que no son catalogadas técnicamente como un impuesto tradicional, sino como una retribución compensatoria directa por la merma del stock no renovable.</p>
+            `,
+            render: () => `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center h-full">
+                    <div>
+                        <h2 class="text-2xl font-title font-bold text-slate-950 mb-4 border-l-4 border-mining-gold pl-3">Soberanía de Recursos</h2>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Las regalías corresponden a la compensación económica obligatoria que los titulares de concesiones mineras deben pagar al Estado ecuatoriano.
+                        </p>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-2.5">
+                                <span class="p-1 bg-amber-100 rounded text-mining-gold mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                <span class="text-slate-700"><strong>Causa Legal:</strong> Se generan exclusivamente por la explotación física de recursos naturales no renovables.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="p-1 bg-amber-100 rounded text-mining-gold mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                <span class="text-slate-700"><strong>Determinación:</strong> Se calculan aplicando un porcentaje sobre las ventas totales o la producción física valorada del mineral.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 p-6 rounded-2xl text-white shadow-lg relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-amber-500/10 rounded-full blur-xl"></div>
+                        <i class="fa-solid fa-scale-balanced text-4xl text-mining-goldLight mb-4"></i>
+                        <h3 class="text-lg font-title font-bold mb-2 text-amber-400">Naturaleza Jurídica</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            El Estado ecuatoriano, de conformidad con la ley, exige esta participación como una compensación por el agotamiento del patrimonio geológico de la nación.
+                        </p>
+                        <div class="bg-slate-950/40 p-3 rounded-lg border border-slate-700 text-[11px] text-slate-300 font-mono">
+                            <span class="text-amber-500">Base Imponible</span> = Volumen × Precio de Venta
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Régimen y Porcentajes de Regalías",
+            badge: "ESTRUCTURA IMPOSITIVA",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Análisis de la Escala de Regalías:</p>
+                <p>Ecuador clasifica la minería en regímenes de escala progresiva. La pequeña minería goza de una tarifa fija (3%), mientras que la gran minería enfrenta una tarifa negociable que oscila entre el 5% y el 8% de acuerdo con las condiciones del contrato de explotación.</p>
+                <p class="mt-2"><strong>Ojo con Áridos y Pétreos:</strong> Esta sección es vital para Quito, ya que las canteras son reguladas de manera autónoma e impositiva mediante la Ordenanza Metropolitana correspondiente.</p>
+            `,
+            render: () => `
+                <div class="space-y-4 h-full flex flex-col justify-center">
+                    <h2 class="text-xl font-title font-bold text-slate-950 border-l-4 border-mining-gold pl-3">Matriz Nacional de Regalías</h2>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-white text-xs uppercase font-title tracking-wider">
+                                    <th class="py-3 px-4">Régimen Minero</th>
+                                    <th class="py-3 px-4 text-center">Porcentaje Regulado</th>
+                                    <th class="py-3 px-4">Base Imponible y Aplicación</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-xs text-slate-700 divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-bold text-slate-900 flex items-center gap-2">
+                                        <i class="fa-solid fa-cubes text-amber-600"></i> Áridos y pétreos
+                                    </td>
+                                    <td class="py-3 px-4 text-center font-bold text-amber-600 bg-amber-50/50">Según ordenanza municipal</td>
+                                    <td class="py-3 px-4">Regulación directa de los Gobiernos Autónomos Descentralizados (GAD).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-bold text-slate-900 flex items-center gap-2">
+                                        <i class="fa-solid fa-truck-pickup text-slate-500"></i> Pequeña minería
+                                    </td>
+                                    <td class="py-3 px-4 text-center font-bold text-slate-900 bg-slate-50">3% fijo</td>
+                                    <td class="py-3 px-4">Calculado y liquidado directamente sobre las ventas de los minerales.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-bold text-slate-900 flex items-center gap-2">
+                                        <i class="fa-solid fa-industry text-slate-500"></i> Mediana minería
+                                    </td>
+                                    <td class="py-3 px-4 text-center font-bold text-slate-900 bg-slate-50">3% a 4%</td>
+                                    <td class="py-3 px-4">Rango determinado en función del volumen de ventas netas declaradas.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-bold text-slate-900 flex items-center gap-2">
+                                        <i class="fa-solid fa-layer-group text-slate-500"></i> Gran minería
+                                    </td>
+                                    <td class="py-3 px-4 text-center font-bold text-slate-900 bg-slate-50">5% a 8%</td>
+                                    <td class="py-3 px-4">Porcentajes establecidos de mutuo acuerdo mediante contrato con el Estado.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Componentes para el Cálculo de Regalías",
+            badge: "METODOLOGÍA DE CÁLCULO",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Análisis de la Ecuación Económica:</p>
+                <p>Para determinar la regalía, no basta con multiplicar el precio de pizarra de la Bolsa de Metales de Londres por la cantidad extraída. El regulador debe considerar los costos logísticos logrados desde la mina hasta el puerto final de refinación comercial.</p>
+                <p class="mt-2"><strong>Deducciones e Innovación Tributaria:</strong> Los cambios normativos recientes buscan blindar el cálculo fiscal de cobros dobles, simplificando la deducción del flete logístico nacional (GT) y flete internacional (GTI).</p>
+            `,
+            render: () => `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center h-full">
+                    <div class="md:col-span-7">
+                        <h2 class="text-xl font-title font-bold text-slate-950 mb-3 border-l-4 border-mining-gold pl-3">Fórmula del Beneficio Neto Comercializable</h2>
+                        <p class="text-xs text-slate-600 mb-4">El cálculo de las regalías mineras considera deducciones logísticas clave a fin de determinar la base fiscal del mineral crudo en boca de mina.</p>
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 bg-white rounded-lg border border-slate-200">
+                                <span class="text-[10px] uppercase font-bold text-slate-400">Producción Básica</span>
+                                <p class="text-xs text-slate-800 font-bold mt-1">CM: Cantidad de metales pagables</p>
+                                <p class="text-xs text-slate-800 font-bold">PI: Precio Internacional de referencia</p>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg border border-slate-200">
+                                <span class="text-[10px] uppercase font-bold text-slate-400">Deducciones Permitidas</span>
+                                <p class="text-xs text-slate-800 font-bold mt-1">GTI: Transporte Internacional</p>
+                                <p class="text-xs text-slate-800 font-bold">CR: Cargos de Refinación</p>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg border border-slate-200">
+                                <span class="text-[10px] uppercase font-bold text-slate-400">Logística de Origen</span>
+                                <p class="text-xs text-slate-800 font-bold mt-1">GT: Transporte Nacional</p>
+                                <p class="text-xs text-slate-800 font-bold">GB: Gastos de Beneficio</p>
+                            </div>
+                            <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 flex flex-col justify-center">
+                                <span class="text-[10px] uppercase font-bold text-amber-700">Norma Vigente</span>
+                                <p class="text-[11px] text-amber-900 leading-tight font-medium mt-1">Metodología optimizada para evitar doble imposición logística.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-5 bg-slate-900 text-white p-5 rounded-xl flex flex-col justify-center h-full">
+                        <h3 class="text-xs uppercase font-mono tracking-widest text-mining-goldLight mb-2"><i class="fa-solid fa-code-compare"></i> Esquema de Flujo</h3>
+                        <div class="space-y-2 text-[11px] font-mono text-slate-300">
+                            <div class="p-2 bg-slate-950 rounded border border-slate-800 flex justify-between">
+                                <span>Mineral Bruto</span>
+                                <span class="text-amber-400">Extracción</span>
+                            </div>
+                            <div class="text-center text-slate-500 py-0.5"><i class="fa-solid fa-arrow-down"></i></div>
+                            <div class="p-2 bg-slate-950 rounded border border-slate-800 flex justify-between">
+                                <span>Beneficio y Transporte</span>
+                                <span class="text-blue-400">(-) Deducción Costos</span>
+                            </div>
+                            <div class="text-center text-slate-500 py-0.5"><i class="fa-solid fa-arrow-down"></i></div>
+                            <div class="p-2 bg-slate-950 rounded border border-slate-800 flex justify-between">
+                                <span>Valor en Boca de Mina</span>
+                                <span class="text-green-400">(=) Base Imponible</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Declaración y Pago de Regalías",
+            badge: "CALENDARIO TRIBUTARIO",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Liquidación Semestral:</p>
+                <p>Las regalías mineras se declaran semestralmente. El Servicio de Rentas Internas (SRI) procesa la declaración mediante el <strong>Formulario 113</strong>.</p>
+                <p class="mt-2">Es vital recordar los meses de pago de acuerdo con la consolidación fiscal: primer semestre (enero-junio) vence en septiembre, y segundo semestre (julio-diciembre) vence en marzo del año siguiente.</p>
+            `,
+            render: () => `
+                <div class="flex flex-col justify-center h-full space-y-6">
+                    <h2 class="text-xl font-title font-bold text-slate-950 border-l-4 border-mining-gold pl-3">Procedimiento y Plazos de Declaración</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 text-center flex flex-col justify-between shadow-sm">
+                            <div class="mx-auto w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-mining-dark text-lg mb-3">
+                                <i class="fa-solid fa-file-invoice-dollar"></i>
+                            </div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-1">Instrumento Fiscal</h3>
+                            <p class="text-xs text-slate-600 mb-3">Declaración y pago formal en el ente estatal centralizado.</p>
+                            <span class="text-xs font-bold text-white bg-slate-900 py-1.5 px-3 rounded-lg">Formulario 113 (SRI)</span>
+                        </div>
+
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 text-center flex flex-col justify-between shadow-sm">
+                            <div class="mx-auto w-10 h-10 bg-amber-50 rounded-full flex items-center justify-center text-mining-gold text-lg mb-3">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-1">Primer Semestre</h3>
+                            <p class="text-xs text-slate-600 mb-3">Producción acumulada de los meses de enero a junio.</p>
+                            <span class="text-xs font-bold text-amber-900 bg-amber-100 py-1.5 px-3 rounded-lg">Pago en Septiembre</span>
+                        </div>
+
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 text-center flex flex-col justify-between shadow-sm">
+                            <div class="mx-auto w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-mining-accent text-lg mb-3">
+                                <i class="fa-solid fa-calendar-plus"></i>
+                            </div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-1">Segundo Semestre</h3>
+                            <p class="text-xs text-slate-600 mb-3">Producción acumulada de los meses de julio a diciembre.</p>
+                            <span class="text-xs font-bold text-blue-950 bg-blue-100 py-1.5 px-3 rounded-lg">Pago en Marzo (Año Siguiente)</span>
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Patentes de Conservación Minera",
+            badge: "ANÁLISIS CONCEPTUAL",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Eje de Reserva Jurídica:</p>
+                <p>Las Patentes de Conservación no son contraprestaciones a la explotación en curso. Son tasas por la exclusividad territorial. Se cobra de forma anual e indexado al Salario Básico Unificado (SBU).</p>
+                <p class="mt-2"><strong>Dato Económico Clave:</strong> El concesionario debe cancelar el valor total de la patente aun si no se encuentra operando la mina. Esto previene el acaparamiento ocioso de hectáreas mineras sin estudios.</p>
+            `,
+            render: () => `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center h-full">
+                    <div class="bg-gradient-to-tr from-slate-900 to-slate-800 p-6 rounded-2xl text-white shadow-lg relative overflow-hidden">
+                        <i class="fa-solid fa-compass-drafting text-4xl text-mining-goldLight mb-4"></i>
+                        <h3 class="text-lg font-title font-bold mb-2 text-amber-400">Garantía del Título Minero</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Las patentes constituyen un cargo obligatorio anual pagado por adelantado por el titular para resguardar la vigencia jurídica del derecho sobre el área geográfica asignada.
+                        </p>
+                        <div class="mt-4 p-3 bg-slate-950/50 rounded-lg border border-slate-700/60 text-[11px] text-amber-200 font-sans">
+                            <i class="fa-solid fa-circle-exclamation mr-1.5"></i> Es de carácter preventivo y disuasivo frente a la inactividad.
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-title font-bold text-slate-950 mb-4 border-l-4 border-mining-gold pl-3">Características Clave</h2>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Este mecanismo de tributación de conservación previene la especulación inmobiliaria de terrenos mineros nacionales.
+                        </p>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-2.5">
+                                <span class="p-1 bg-amber-100 rounded text-mining-gold mt-0.5"><i class="fa-solid fa-map-pin text-xs"></i></span>
+                                <span class="text-slate-700"><strong>Cálculo de Área:</strong> El valor tributable se calcula directamente con base en las hectáreas mineras totales de la concesión.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="p-1 bg-amber-100 rounded text-mining-gold mt-0.5"><i class="fa-solid fa-sack-dollar text-xs"></i></span>
+                                <span class="text-slate-700"><strong>Obligación Fija:</strong> Se debe pagar de forma independiente de si existe o no explotación activa en el yacimiento.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Tarifas de Patentes de Conservación",
+            badge: "MARCO IMPOSITIVO NACIONAL",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Desglose de Tarifas de Conservación:</p>
+                <p>Las tarifas de patentes aumentan según avance el desarrollo de la concesión minera. Durante la fase de exploración inicial de mediana y gran minería la tasa es del 1% del SBU por hectárea, aumentando al 2% en exploración avanzada y saltando drásticamente al 10% en fase de explotación comercial para disuadir la inactividad voluntaria.</p>
+                <p class="mt-2"><strong>La Cláusula Autonómica de Quito:</strong> El GAD del Distrito Metropolitano de Quito goza de la prerrogativa legal para regular las tasas del 10% al 50% de acuerdo con su estructura territorial.</p>
+            `,
+            render: () => `
+                <div class="space-y-4 h-full flex flex-col justify-center">
+                    <h2 class="text-xl font-title font-bold text-slate-950 border-l-4 border-mining-gold pl-3">Tarifario de Conservación Nacional y Autónomo</h2>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-white text-xs uppercase font-title tracking-wider">
+                                    <th class="py-2.5 px-4">Régimen o Fase Técnica</th>
+                                    <th class="py-2.5 px-4 text-center">Tarifa Anual por Hectárea</th>
+                                    <th class="py-2.5 px-4">Ámbito Regulatorio</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-xs text-slate-700 divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-2.5 px-4 font-bold text-slate-950">Pequeña Minería</td>
+                                    <td class="py-2.5 px-4 text-center font-bold text-slate-900 bg-slate-50">2% del SBU</td>
+                                    <td class="py-2.5 px-4 text-slate-600">Régimen tributario y operativo de pequeña escala.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-2.5 px-4 font-bold text-slate-950">Mediana y Gran Minería (Exploración Inicial)</td>
+                                    <td class="py-2.5 px-4 text-center font-bold text-slate-900 bg-slate-50">1% del SBU</td>
+                                    <td class="py-2.5 px-4 text-slate-600">Prospección geológica primaria en territorio concesionado.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-2.5 px-4 font-bold text-slate-950">Exploración Avanzada / Evaluación Económica</td>
+                                    <td class="py-2.5 px-4 text-center font-bold text-slate-900 bg-slate-50">2% del SBU</td>
+                                    <td class="py-2.5 px-4 text-slate-600">Evaluación geológica y cubación comercial de reservas.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-2.5 px-4 font-bold text-slate-950">Fase de Explotación Regular</td>
+                                    <td class="py-2.5 px-4 text-center font-bold text-amber-600 bg-amber-50">10% del SBU</td>
+                                    <td class="py-2.5 px-4 text-slate-600 font-medium">Fase final de producción comercial de minerales.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-3 bg-amber-100/80 border border-amber-300 rounded-lg text-amber-900 text-xs flex items-start gap-2">
+                        <i class="fa-solid fa-circle-exclamation text-amber-700 mt-0.5"></i>
+                        <div>
+                            <strong>Autonomía en Quito:</strong> De acuerdo con la normativa del GAD DMQ, las tasas metropolitanas de patentes pueden ser ajustadas entre un <strong>10% y un 50% del SBU</strong> por hectárea según la fase técnica de la mina.
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Pago de Patentes de Conservación",
+            badge: "CRONOGRAMA DE PAGOS",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Dinámica de Recaudación Anticipada:</p>
+                <p>Las patentes se pagan de forma anual y obligatoriamente por adelantado. El primer pago tiene un plazo perentorio de 30 días posteriores al otorgamiento y firma de la concesión por parte del Ministerio.</p>
+                <p class="mt-2">Las patentes anuales subsecuentes expiran indefectiblemente el 31 de marzo de cada periodo fiscal. El SRI gestiona la recaudación a través de su plataforma virtual.</p>
+            `,
+            render: () => `
+                <div class="space-y-6 h-full flex flex-col justify-center">
+                    <h2 class="text-xl font-title font-bold text-slate-950 border-l-4 border-mining-gold pl-3">Flujo Operativo de Cancelación</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm relative">
+                            <span class="absolute top-3 right-3 text-2xl font-bold font-title text-slate-200">01</span>
+                            <i class="fa-solid fa-file-signature text-amber-600 text-xl mb-3"></i>
+                            <h3 class="text-xs font-bold uppercase text-slate-800 mb-1">Primer Pago</h3>
+                            <p class="text-xs text-slate-600">Debe liquidarse obligatoriamente dentro de los <strong>30 días posteriores</strong> al otorgamiento y vigencia del título.</p>
+                        </div>
+
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm relative">
+                            <span class="absolute top-3 right-3 text-2xl font-bold font-title text-slate-200">02</span>
+                            <i class="fa-solid fa-clock text-amber-600 text-xl mb-3"></i>
+                            <h3 class="text-xs font-bold uppercase text-slate-800 mb-1">Pagos Posteriores</h3>
+                            <p class="text-xs text-slate-600">Se efectúa de forma <strong>anual y anticipada</strong>, directamente durante el transcurso del mes de <strong>marzo</strong>.</p>
+                        </div>
+
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm relative">
+                            <span class="absolute top-3 right-3 text-2xl font-bold font-title text-slate-200">03</span>
+                            <i class="fa-solid fa-wifi text-amber-600 text-xl mb-3"></i>
+                            <h3 class="text-xs font-bold uppercase text-slate-800 mb-1">Canal Autorizado</h3>
+                            <p class="text-xs text-slate-600">Transacción sistematizada en la ventanilla virtual y portal transaccional del <strong>SRI</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Destino de los Recursos",
+            badge: "POLÍTICA FISCAL Y REGIONAL",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Redistribución Fiscal de la Minería:</p>
+                <p>Una de las mayores quejas de las zonas extractivas es la retención de riqueza en las capitales. La Ley de Minería busca mitigar este efecto obligando a que el 60% de la recaudación por concepto de regalías mineras regrese directamente al territorio local donde está asentada la actividad.</p>
+                <p class="mt-2">El destino específico de este dinero incluye proyectos de saneamiento ambiental, vialidad, servicios básicos y obras de desarrollo local en los GAD y Juntas Parroquiales.</p>
+            `,
+            render: () => `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center h-full">
+                    <div class="md:col-span-4 flex justify-center">
+                        <!-- Gráfico dinámico de dona CSS -->
+                        <div class="relative w-40 h-40 flex items-center justify-center bg-white rounded-full shadow-lg border-4 border-slate-100">
+                            <div class="absolute inset-0 rounded-full" style="background: conic-gradient(#b45309 0% 60%, #cbd5e1 60% 100%);"></div>
+                            <div class="absolute w-28 h-28 bg-white rounded-full flex flex-col justify-center items-center text-center">
+                                <span class="text-xs uppercase font-bold text-slate-400">Regalías</span>
+                                <span class="text-2xl font-extrabold text-slate-900">60%</span>
+                                <span class="text-[9px] text-amber-700 font-bold">Retorno Local</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-8 space-y-4">
+                        <h2 class="text-lg font-title font-bold text-slate-950 border-l-4 border-mining-gold pl-3">Destino Social de la Riqueza</h2>
+                        
+                        <div class="p-3.5 bg-white rounded-lg border border-slate-200">
+                            <h3 class="text-xs font-bold text-slate-900 flex items-center gap-2 mb-1.5">
+                                <span class="w-2.5 h-2.5 bg-amber-600 rounded-full"></span>
+                                El 60% se asigna por Ley para:
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed pl-4">
+                                Programas de inversión social prioritaria, obras de desarrollo territorial, redes de infraestructura municipal, vialidad de acceso y planes integrales de agua potable y saneamiento.
+                            </p>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900 text-slate-200 rounded-lg border border-slate-800">
+                            <h3 class="text-xs font-bold text-amber-400 flex items-center gap-2 mb-1.5">
+                                <i class="fa-solid fa-people-carry-box"></i> Beneficiarios Territoriales directos
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Gobiernos Autónomos Descentralizados (GAD) Municipales y las Juntas Parroquiales Rurales directamente afectadas por la actividad de explotación geológica.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Control Ambiental en el DMQ",
+            badge: "ÁMBITO AMBIENTAL METROPOLITANO",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Exigencias Ambientales de Quito:</p>
+                <p>La tributación no funciona sin un riguroso control operativo. El Municipio de Quito requiere que toda operación, cantera o mina posea de forma previa e ineludible una Licencia Ambiental.</p>
+                <p class="mt-2">Se pone especial énfasis en el Chocó Andino, declarado reserva de la biosfera de la Unesco, así como en las microcuencas de sensibilidad hídrica críticas del DMQ.</p>
+            `,
+            render: () => `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center h-full">
+                    <div class="space-y-4">
+                        <h2 class="text-xl font-title font-bold text-slate-950 border-l-4 border-mining-accent pl-3">Gobernanza Ecológica Local</h2>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Cualquier actividad minera desarrollada en la jurisdicción metropolitana de Quito debe obtener formalmente los permisos técnicos pertinentes ante el órgano metropolitano rector.
+                        </p>
+                        
+                        <div class="p-3.5 bg-blue-50 border-l-4 border-mining-accent rounded-r-lg">
+                            <span class="text-[10px] font-bold text-blue-700 uppercase">Licencia Obligatoria</span>
+                            <p class="text-xs text-blue-950 font-bold mt-1">Licencia Ambiental de la Secretaría de Ambiente del Municipio de Quito</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-emerald-950 to-emerald-900 text-emerald-100 p-6 rounded-2xl shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-12 -bottom-12 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl"></div>
+                        <i class="fa-solid fa-leaf text-4xl text-emerald-400 mb-3"></i>
+                        <h3 class="text-md font-title font-bold mb-1.5 text-emerald-300">Zonas de Máxima Vulnerabilidad</h3>
+                        <p class="text-xs text-emerald-200/90 leading-relaxed mb-3">
+                            Monitoreo y restricción estricta sobre:
+                        </p>
+                        <ul class="text-xs space-y-1.5 text-emerald-200/80">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-water text-xs text-cyan-400"></i> Zonas de extrema sensibilidad hídrica.</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-tree text-xs text-emerald-400"></i> Territorios circundantes a la Reserva del Chocó Andino.</li>
+                        </ul>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Formulario No. 001 - Patentes",
+            badge: "SIMULACIÓN PRÁCTICA DE CÁLCULO",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Simulador Formulario 001:</p>
+                <p>Hemos diseñado este simulador para que interactúe en vivo con el cálculo municipal de Quito. Las patentes de conservación se calculan indexadas al SBU nacional (2026: USD 475.00).</p>
+                <p class="mt-2">Introduzca el número de hectáreas de la concesión minera y seleccione la tarifa aplicable (Pequeña Minería: 2%; Mediana/Gran en Explotación: 10%) para obtener el valor consolidado instantáneamente.</p>
+            `,
+            render: () => `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch h-full">
+                    <div class="md:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <h2 class="text-lg font-title font-bold text-slate-950 mb-1 border-l-4 border-mining-gold pl-3">Simulador Formulario 001</h2>
+                            <p class="text-[11px] text-slate-500 mb-3">Liquidación de Patentes de Conservación Minera (GAD DMQ)</p>
+                        </div>
+                        
+                        <!-- Mini Formulario Interactivo -->
+                        <div class="space-y-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-xs text-slate-800">
+                            <div>
+                                <label class="block font-bold text-[10px] text-slate-500 uppercase mb-1">Casillero 401: Hectáreas</label>
+                                <input type="number" id="f1-hectareas" value="150" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 focus:ring-2 focus:ring-amber-500 outline-none" oninput="calcularFormulario001()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-[10px] text-slate-500 uppercase mb-1">Casillero 402: SBU Vigente (2026)</label>
+                                <input type="number" id="f1-sbu" value="475" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 focus:ring-2 focus:ring-amber-500 outline-none" oninput="calcularFormulario001()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-[10px] text-slate-500 uppercase mb-1">Tarifa Aplicable (Fase Técnica)</label>
+                                <select id="f1-tarifa" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 focus:ring-2 focus:ring-amber-500 outline-none" onchange="calcularFormulario001()">
+                                    <option value="0.02">Casillero 403: Pequeña Minería (2% SBU)</option>
+                                    <option value="0.10" selected>Casillero 404: Explotación Regular (10% SBU)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-7 bg-slate-900 text-white p-5 rounded-2xl flex flex-col justify-between border border-slate-800 shadow-inner">
+                        <div>
+                            <span class="text-[10px] tracking-widest text-mining-goldLight font-mono uppercase">Resumen de Liquidación de Patentes</span>
+                            <div class="h-px bg-slate-800 my-2"></div>
+                        </div>
+                        
+                        <div class="space-y-2.5 font-mono text-xs">
+                            <div class="flex justify-between text-slate-400">
+                                <span>Hectáreas concesionadas:</span>
+                                <span class="text-white" id="f1-res-hectareas">150</span>
+                            </div>
+                            <div class="flex justify-between text-slate-400">
+                                <span>Salario Básico Unificado:</span>
+                                <span class="text-white" id="f1-res-sbu">$475.00</span>
+                            </div>
+                            <div class="flex justify-between text-slate-400">
+                                <span>Tarifa del GAD DMQ:</span>
+                                <span class="text-amber-400 font-bold" id="f1-res-tarifa">10.00% ($47.50 / Ha)</span>
+                            </div>
+                            <div class="h-px bg-slate-800 my-2"></div>
+                            <div class="flex justify-between items-center bg-slate-950 p-3 rounded border border-slate-800">
+                                <span class="text-xs font-bold text-slate-300 uppercase">Total a Liquidar:</span>
+                                <span class="text-xl font-bold text-amber-500" id="f1-res-total">$7,125.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="text-[10px] text-slate-500 italic mt-3">
+                            * Simulación de cálculo exacta para trámites de liquidación de patentes en el Distrito Metropolitano de Quito.
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Formulario No. 002 - Regalías",
+            badge: "SIMULACIÓN PRÁCTICA DE CÁLCULO",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Simulador Formulario 002:</p>
+                <p>Las regalías mineras en el GAD de Quito se basan en la producción semestral y costos operacionales declarados. Use este simulador para estimar el costo unitario por m³ o tonelada métrica.</p>
+                <p class="mt-2">El simulador calcula automáticamente la base imponible en boca de mina. Inserte el Costo Total de Producción (Casillero 401) y el Volumen Semestral Extraído (Casillero 402).</p>
+            `,
+            render: () => `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch h-full">
+                    <div class="md:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <h2 class="text-lg font-title font-bold text-slate-950 mb-1 border-l-4 border-mining-gold pl-3">Simulador Formulario 002</h2>
+                            <p class="text-[11px] text-slate-500 mb-3">Liquidación de Regalías por Producción Minera (GAD DMQ)</p>
+                        </div>
+                        
+                        <!-- Mini Formulario Interactivo -->
+                        <div class="space-y-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-xs text-slate-800">
+                            <div>
+                                <label class="block font-bold text-[10px] text-slate-500 uppercase mb-1">Casillero 401: Costo Prod. Semestral ($)</label>
+                                <input type="number" id="f2-costo" value="250000" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 focus:ring-2 focus:ring-amber-500 outline-none" oninput="calcularFormulario002()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-[10px] text-slate-500 uppercase mb-1">Casillero 402: Vol. Extraído Semestral (m³/TM)</label>
+                                <input type="number" id="f2-volumen" value="50000" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 focus:ring-2 focus:ring-amber-500 outline-none" oninput="calcularFormulario002()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-[10px] text-slate-500 uppercase mb-1">Casillero 404: % Regalía Aplicable</label>
+                                <select id="f2-porcentaje" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 focus:ring-2 focus:ring-amber-500 outline-none" onchange="calcularFormulario002()">
+                                    <option value="0.03">Hasta 500 m³ diarios (3% Regalía)</option>
+                                    <option value="0.04" selected>Hasta 1000 m³ diarios (4% Regalía)</option>
+                                    <option value="0.05">Más de 1000 m³ diarios (5% Regalía)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-7 bg-slate-900 text-white p-5 rounded-2xl flex flex-col justify-between border border-slate-800 shadow-inner">
+                        <div>
+                            <span class="text-[10px] tracking-widest text-mining-goldLight font-mono uppercase">Liquidación Estimada de Regalías</span>
+                            <div class="h-px bg-slate-800 my-2"></div>
+                        </div>
+                        
+                        <div class="space-y-2.5 font-mono text-xs">
+                            <div class="flex justify-between text-slate-400">
+                                <span>Costo Total Semestral (401):</span>
+                                <span class="text-white" id="f2-res-costo">$250,000.00</span>
+                            </div>
+                            <div class="flex justify-between text-slate-400">
+                                <span>Volumen Extraído (402):</span>
+                                <span class="text-white" id="f2-res-volumen">50,000.00 m³ / TM</span>
+                            </div>
+                            <div class="flex justify-between text-slate-400">
+                                <span>Costo Unitario (403):</span>
+                                <span class="text-amber-400 font-bold" id="f2-res-unitario">$5.00 / unidad</span>
+                            </div>
+                            <div class="h-px bg-slate-800 my-2"></div>
+                            <div class="flex justify-between items-center bg-slate-950 p-3 rounded border border-slate-800">
+                                <span class="text-xs font-bold text-slate-300 uppercase">Regalías Semestrales:</span>
+                                <span class="text-xl font-bold text-amber-500" id="f2-res-total">$10,000.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="text-[10px] text-slate-500 italic mt-3">
+                            * Liquidación calculada según volumen y costo semestral. Los valores finales deben declararse ante el SRI y el GAD DMQ.
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Tarifas del Formulario No. 002",
+            badge: "PROGRESIÓN DE TARIFAS MUNICIPALES",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Escalabilidad de Regalías en Quito:</p>
+                <p>Las tarifas de regalías en Quito para minerales no metálicos (áridos y canteras) se diseñan con base en la producción diaria promedio (en toneladas métricas o metros cúbicos).</p>
+                <p class="mt-2">Esta progresividad protege a los pequeños productores artesanales y grava con un 5% a aquellas industrias canteras que superen los 1000 m³ diarios de explotación en el DMQ.</p>
+            `,
+            render: () => `
+                <div class="space-y-4 h-full flex flex-col justify-center">
+                    <h2 class="text-lg font-title font-bold text-slate-950 border-l-4 border-mining-gold pl-3">Estructura Tarifaria de Regalías - Formulario 002</h2>
+                    <p class="text-xs text-slate-600">Porcentaje de regalía municipal según la capacidad productiva promedio declarada diariamente.</p>
+                    
+                    <!-- Barras de Gráficos de Progresión Tarifaria -->
+                    <div class="space-y-3 bg-white p-5 rounded-xl border border-slate-200 shadow-sm text-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="w-48 font-bold text-slate-700">Hasta 500 m³ o Toneladas:</span>
+                            <div class="flex-grow bg-slate-100 rounded-full h-6 overflow-hidden flex items-center relative">
+                                <div class="bg-gradient-to-r from-amber-500 to-amber-600 h-full rounded-full transition-all duration-500" style="width: 60%"></div>
+                                <span class="absolute right-3 font-bold text-slate-800">3% Tarifa</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="w-48 font-bold text-slate-700">Hasta 1000 m³ o Toneladas:</span>
+                            <div class="flex-grow bg-slate-100 rounded-full h-6 overflow-hidden flex items-center relative">
+                                <div class="bg-gradient-to-r from-amber-600 to-mining-gold h-full rounded-full transition-all duration-500" style="width: 80%"></div>
+                                <span class="absolute right-3 font-bold text-slate-800">4% Tarifa</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="w-48 font-bold text-slate-700">Más de 1000 m³ o Toneladas:</span>
+                            <div class="flex-grow bg-slate-100 rounded-full h-6 overflow-hidden flex items-center relative">
+                                <div class="bg-gradient-to-r from-mining-gold to-red-700 h-full rounded-full transition-all duration-500" style="width: 100%"></div>
+                                <span class="absolute right-3 font-bold text-slate-800 text-slate-800 md:text-white">5% Tarifa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Sanciones por Incumplimiento",
+            badge: "RIESGO Y CUMPLIMIENTO REGULATORIO",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Impactos Jurídicos de la Mora:</p>
+                <p>La mora tributaria en minería acarrea consecuencias extremas. A diferencia de otras industrias donde solo se generan multas, la falta de pago de las Patentes de Conservación Minera genera la caducidad y reversión inmediata de la concesión al Estado.</p>
+                <p class="mt-2">Las deudas generan recargos por intereses equivalentes a la tasa activa referencial dictada por el Banco Central del Ecuador (BCE).</p>
+            `,
+            render: () => `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center h-full">
+                    <div class="bg-gradient-to-br from-red-950 to-slate-900 text-red-100 p-6 rounded-2xl shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-12 -bottom-12 w-32 h-32 bg-red-500/10 rounded-full blur-2xl"></div>
+                        <i class="fa-solid fa-triangle-exclamation text-4xl text-red-500 mb-3"></i>
+                        <h3 class="text-md font-title font-bold mb-1.5 text-red-400">Riesgo Crítico de Caducidad</h3>
+                        <p class="text-xs text-red-200/90 leading-relaxed mb-3">
+                            La ley de minería sanciona severamente la mora en el pago anual de patentes de conservación.
+                        </p>
+                        <ul class="text-xs space-y-1.5 text-red-200/80">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle text-[8px] mt-1.5 text-red-500"></i> Pérdida del título y concesión de pleno derecho.</li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle text-[8px] mt-1.5 text-red-500"></i> Se requiere apertura de un expediente administrativo previo por parte del ente regulador.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h2 class="text-xl font-title font-bold text-slate-950 border-l-4 border-red-600 pl-3">Intereses Financieros</h2>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Las obligaciones no liquidadas en la fecha de vencimiento devengarán de manera progresiva recargos e intereses de mora.
+                        </p>
+                        
+                        <div class="p-4 bg-slate-100 border border-slate-200 rounded-lg flex items-center gap-3">
+                            <i class="fa-solid fa-percent text-red-600 text-xl"></i>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-900">Tasa de Interés Activa Referencial</h4>
+                                <p class="text-[11px] text-slate-600 mt-0.5">Calculada y emitida por el Banco Central del Ecuador (BCE).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            title: "Conclusiones Ejecutivas",
+            badge: "SÍNTESIS DE LA MATERIA",
+            notes: `
+                <p class="font-bold text-amber-500 mb-2">Conclusiones Finales:</p>
+                <p>Finalizamos recapitulando los ejes del seminario. El balance entre patentes (territorial/preventivo) y regalías (sobre producción neta) es clave para entender la economía extractiva.</p>
+                <p class="mt-2">Recomiende a los alumnos recordar los plazos exactos de declaración del SRI y la obligatoriedad municipal de la Licencia Ambiental de Quito.</p>
+            `,
+            render: () => `
+                <div class="space-y-4 h-full flex flex-col justify-center">
+                    <h2 class="text-xl font-title font-bold text-slate-950 border-l-4 border-mining-gold pl-3">Ejes del Marco Tributario Minero</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2 mb-1.5">
+                                <i class="fa-solid fa-scale-balanced text-mining-gold"></i> Diferenciación Técnica
+                            </h3>
+                            <p class="text-slate-600 leading-relaxed">
+                                Las regalías se cargan exclusivamente sobre la producción material extraída, mientras que las patentes de conservación gravan la simple tenencia formal del derecho minero.
+                            </p>
+                        </div>
+                        
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2 mb-1.5">
+                                <i class="fa-solid fa-piggy-bank text-mining-gold"></i> Financiamiento Local
+                            </h3>
+                            <p class="text-slate-600 leading-relaxed">
+                                Las tasas aplicadas constituyen la base de financiamiento del sector minero, donde un porcentaje crucial se reasigna a los GAD para desarrollo de obras en territorio.
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2 mb-1.5">
+                                <i class="fa-solid fa-leaf text-emerald-600"></i> Condición Ambiental
+                            </h3>
+                            <p class="text-slate-600 leading-relaxed">
+                                La obtención de la Licencia Ambiental otorgada por el Municipio de Quito es un requisito previo indiscutible para ejercer legalmente la actividad.
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl shadow-sm">
+                            <h3 class="font-bold text-amber-900 flex items-center gap-2 mb-1.5">
+                                <i class="fa-solid fa-graduation-cap text-amber-700"></i> Rol Profesional
+                            </h3>
+                            <p class="text-amber-850 leading-relaxed font-medium">
+                                El manejo preciso de los Formularios No. 001 y No. 002 del GAD DMQ permite un blindaje legal y financiero ante inspecciones estatales.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `
+        }
+    ];
+
+    let currentSlideIndex = 0;
+
+
+    function initPresentation() {
+        renderSlideIndex();
+        showSlide(0);
+        
+        // Listener de teclas de dirección para un control ágil
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    }
+
+    function renderSlideIndex() {
+        const sidebar = document.getElementById('slide-index-list');
+        sidebar.innerHTML = '';
+        
+        slidesData.forEach((slide, idx) => {
+            const btn = document.createElement('button');
+            btn.className = `w-full text-left px-3 py-2 text-xs rounded transition flex items-center gap-2.5 ${idx === 0 ? 'bg-slate-800 text-amber-400 border-l-2 border-amber-500' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'}`;
+            btn.id = `sidebar-btn-${idx}`;
+            btn.onclick = () => showSlide(idx);
+            btn.innerHTML = `
+                <span class="font-mono text-[10px] bg-slate-950 px-1 py-0.5 rounded text-slate-500">${String(idx + 1).padStart(2, '0')}</span>
+                <span class="truncate font-medium">${slide.title}</span>
+            `;
+            sidebar.appendChild(btn);
+        });
+    }
+
+    function showSlide(index) {
+        if (index < 0 || index >= slidesData.length) return;
+        
+        // Animación de salida (fade de transición)
+        const viewport = document.getElementById('slide-viewport');
+        viewport.classList.add('opacity-0', 'scale-98');
+        
+        setTimeout(() => {
+            currentSlideIndex = index;
+            const slide = slidesData[index];
+            
+            // Actualización de badges y textos de control
+            document.getElementById('slide-badge').innerText = slide.badge;
+            document.getElementById('slide-content').innerHTML = slide.render();
+            document.getElementById('slide-page-number').innerText = `${String(index + 1).padStart(2, '0')} / ${String(slidesData.length).padStart(2, '0')}`;
+            document.getElementById('control-slide-num').innerText = index + 1;
+            
+            // Llenado de barra de progreso
+            const progressPct = ((index + 1) / slidesData.length) * 100;
+            document.getElementById('progress-bar-fill').style.width = `${progressPct}%`;
+            
+            // Actualizar notas de expositor
+            document.getElementById('speaker-notes-content').innerHTML = slide.notes;
+            
+            // Actualizar index activo en barra lateral
+            slidesData.forEach((_, idx) => {
+                const btn = document.getElementById(`sidebar-btn-${idx}`);
+                if (btn) {
+                    if (idx === index) {
+                        btn.className = "w-full text-left px-3 py-2 text-xs rounded transition flex items-center gap-2.5 bg-slate-800 text-amber-400 border-l-2 border-amber-500";
+                    } else {
+                        btn.className = "w-full text-left px-3 py-2 text-xs rounded transition flex items-center gap-2.5 text-slate-400 hover:bg-slate-800 hover:text-slate-200";
+                    }
+                }
+            });
+
+            // Si es la diapositiva con simulador, forzar cálculo inicial
+            if (index === 10) calcularFormulario001();
+            if (index === 11) calcularFormulario002();
+            
+            // Animación de entrada
+            viewport.classList.remove('opacity-0', 'scale-98');
+        }, 150);
+    }
+
+    function nextSlide() {
+        if (currentSlideIndex < slidesData.length - 1) {
+            showSlide(currentSlideIndex + 1);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlideIndex > 0) {
+            showSlide(currentSlideIndex - 1);
+        }
+    }
+
+    function toggleSpeakerNotes() {
+        const notes = document.getElementById('speaker-notes-panel');
+        notes.classList.toggle('hidden');
+    }
+
+    function enterFullScreen() {
+        const elem = document.getElementById('slide-viewport');
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) { /* Safari */
+            elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) { /* IE11 */
+            elem.msRequestFullscreen();
+        }
+    }
+
+
+    // LÓGICA DE SIMULADORES INTERACTIVOS (Formularios 001 y 002)
+    function calcularFormulario001() {
+        const hectareasInput = document.getElementById('f1-hectareas');
+        const sbuInput = document.getElementById('f1-sbu');
+        const tarifaSelect = document.getElementById('f1-tarifa');
+        
+        if (!hectareasInput || !sbuInput || !tarifaSelect) return;
+        
+        const hectareas = parseFloat(hectareasInput.value) || 0;
+        const sbu = parseFloat(sbuInput.value) || 0;
+        const tarifaPct = parseFloat(tarifaSelect.value) || 0;
+        
+        const valorPorHectarea = sbu * tarifaPct;
+        const totalLiquidar = hectareas * valorPorHectarea;
+        
+        // Renderizar resultados en pantalla
+        document.getElementById('f1-res-hectareas').innerText = hectareas.toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('f1-res-sbu').innerText = `$${sbu.toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        document.getElementById('f1-res-tarifa').innerText = `${(tarifaPct * 100).toFixed(0)}% ($${valorPorHectarea.toFixed(2)} / Ha)`;
+        document.getElementById('f1-res-total').innerText = `$${totalLiquidar.toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function calcularFormulario002() {
+        const costoInput = document.getElementById('f2-costo');
+        const volumenInput = document.getElementById('f2-volumen');
+        const porcentajeSelect = document.getElementById('f2-porcentaje');
+        
+        if (!costoInput || !volumenInput || !porcentajeSelect) return;
+        
+        const costo = parseFloat(costoInput.value) || 0;
+        const volumen = parseFloat(volumenInput.value) || 0;
+        const porcentajeRegalia = parseFloat(porcentajeSelect.value) || 0;
+        
+        let costoUnitario = 0;
+        if (volumen > 0) {
+            costoUnitario = costo / volumen;
+        }
+        
+        const regaliaSemestral = costo * porcentajeRegalia;
+        
+        // Renderizar resultados en pantalla
+        document.getElementById('f2-res-costo').innerText = `$${costo.toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        document.getElementById('f2-res-volumen').innerText = `${volumen.toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m³ / TM`;
+        document.getElementById('f2-res-unitario').innerText = `$${costoUnitario.toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} / unidad`;
+        document.getElementById('f2-res-total').innerText = `$${regaliaSemestral.toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    // Inicializar al cargar el DOM
+    window.onload = function() {
+        initPresentation();
+    };
+</script>
+
+</body>
+</html>
